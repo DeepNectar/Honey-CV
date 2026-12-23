@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Curriculum Vitae - Honey Patel</title>
+<style>
+    @page { size: 210mm 297mm; margin: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { background-color: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+        html { background-color: #1f1f1f; }
+    }
+    body {
+        padding: 24px 0;
+        margin: 0 auto;
+        max-width: 1160px !important;
+        border: none !important;
+        background: transparent !important;
+        font-family: 'Georgia', 'Times New Roman', serif;
+        color: #1e293b;
+        font-size: 10.5pt;
+        line-height: 1.45;
+    }
+    .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto 12px auto;
+        padding: 15mm 18mm 12mm 18mm;
+        background-color: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+    @media screen and (max-width: 600px) {
+        body { padding: 16px 0; }
+        .page { width: 100%; margin: 0 auto 8px auto; border: none; padding: 12px 20px; }
+    }
+    .page-content { flex: 1 1 0; min-height: 0; overflow: hidden; }
+    .page-content > * + * { margin-top: 14px; }
+    .page-content > :is(h1, h2, h3, h4) + * { margin-top: 6px; }
+    .page-footer {
+        flex-shrink: 0;
+        margin-top: auto;
+        padding-top: 3mm;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 8.5pt;
+        color: #64748b;
+        border-top: 1px solid #e2e8f0;
+    }
+    @media print {
+        *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { padding: 0; background: none; }
+        .page { margin: 0; border: none; break-after: page; page-break-after: always; }
+        .page:last-child { break-after: auto; page-break-after: auto; }
+    }
+    [contenteditable]:focus { outline: none; }
+
+    /* CV Styling */
+    .cv-header {
+        border-bottom: 2px solid #0f2942;
+        padding-bottom: 10px;
+        margin-bottom: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .cv-header-info { flex: 1; }
+    
+    /* FIXED: Photo box with center-top positioning to prevent head cropping */
+    .cv-photo {
+        width: 115px;
+        height: 140px;
+        border-radius: 10px;
+        object-fit: cover;
+        object-position: center top; 
+        border: 2px solid #0f2942;
+        flex-shrink: 0;
+        margin-left: 22px;
+        background-color: #f1f5f9;
+    }
+    @media screen and (max-width: 600px) {
+        .cv-header { flex-direction: column; align-items: center; text-align: center; }
+        .cv-photo { margin-left: 0; margin-top: 12px; }
+    }
+
+    .cv-name {
+        font-size: 21pt;
+        font-weight: bold;
+        color: #0f2942;
+        letter-spacing: 1.5px;
+        margin: 0 0 3px 0;
+        line-height: 1.15;
+    }
+    .cv-title {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-size: 9.5pt;
+        font-weight: bold;
+        color: #8b6f47;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        margin: 0 0 6px 0;
+    }
+    .cv-contact {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-size: 9.5pt;
+        color: #475569;
+        margin: 0;
+        line-height: 1.4;
+    }
+    h2 {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-size: 11pt;
+        font-weight: bold;
+        color: #0f2942;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 3px;
+        margin: 0;
+    }
+    p { margin: 0; font-size: 10pt; line-height: 1.45; text-align: justify; }
+    .role-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 5px;
+    }
+    .role-title { font-size: 10.5pt; font-weight: bold; color: #0f2942; }
+    .role-date {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-size: 9.5pt;
+        font-weight: bold;
+        color: #8b6f47;
+    }
+    ul.cv-list {
+        margin: 4px 0 0 0;
+        padding-left: 16px;
+        font-size: 9.75pt;
+        line-height: 1.4;
+    }
+    ul.cv-list li { margin-bottom: 3px; }
+    table { width: 100%; border-collapse: collapse; font-size: 9.5pt; line-height: 1.35; }
+    thead th {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        background-color: #0f2942;
+        color: #ffffff;
+        text-align: left;
+        padding: 6px 8px;
+        font-weight: bold;
+        font-size: 9pt;
+        letter-spacing: 0.3px;
+    }
+    tbody td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    tbody tr:last-child td { border-bottom: 1px solid #cbd5e1; }
+    .info-table td { padding: 4px 6px; border-bottom: 1px solid #e2e8f0; font-size: 9.5pt; }
+    .info-label {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-weight: bold;
+        color: #0f2942;
+        width: 24%;
+        white-space: nowrap;
+    }
+    .info-val { color: #334155; width: 26%; }
+    .skills-table td { padding: 4px 6px; border-bottom: 1px solid #e2e8f0; font-size: 9.5pt; }
+    .skills-label {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-weight: bold;
+        color: #0f2942;
+        width: 28%;
+        vertical-align: top;
+    }
+    .declaration-block {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 9.5pt;
+    }
+    .sig-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: 14px;
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        font-size: 9.5pt;
+        color: #0f2942;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+<div contenteditable="true">
+<section class="page">
+  <div class="page-content">
+    <header class="cv-header">
+      <div class="cv-header-info">
+        <div class="cv-name">HONEY PATEL</div>
+        <div class="cv-title">IT Staffing &amp; Recruitment | Customer Service | Biotechnology</div>
+        <div class="cv-contact">
+          <strong>Phone:</strong> +971 58 893 8052 | +91 9016989384<br>
+          <strong>Email:</strong> hp8289986@gmail.com | honeyp0512@icloud.com
+        </div>
+      </div>
+      <!-- REPLACE THE SRC BELOW WITH HONEY'S ACTUAL PHOTO URL -->
+      <img 
+        src="https://via.placeholder.com/115x140/0f2942/ffffff?text=Honey+Patel" 
+        alt="Honey Patel" 
+        class="cv-photo"
+      >
+    </header>
+
+    <h2>Professional Summary</h2>
+    <p>Results-driven professional with a diverse background spanning IT staffing recruitment, customer service, and a foundation in biotechnology. Proven ability to manage client relationships, negotiate placements, and deliver exceptional service in fast-paced environments. Trilingual communicator (English, Hindi, Gujarati) with strong interpersonal, organizational, and analytical skills.</p>
+
+    <h2>Professional Experience</h2>
+    
+    <div>
+      <div class="role-header">
+        <span class="role-title">Bench Sale Recruiter — Helix Tech IT Services</span>
+        <span class="role-date">Sept 2025 – Nov 2025</span>
+      </div>
+      <ul class="cv-list">
+        <li>Actively marketed bench consultants and generated new vendor/client leads through targeted outreach.</li>
+        <li>Demonstrated strong negotiation and closing skills to secure placements efficiently and at competitive rates.</li>
+        <li>Maintained excellent verbal and written communication with clients, vendors, and consultants.</li>
+        <li>Applied knowledge of US staffing processes including visa types (H1B, OPT, CPT) and tax terms (W2, C2C, 1099).</li>
+        <li>Built and maintained strong professional networks with clients and vendor partners to drive long-term business relationships.</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="role-header">
+        <span class="role-title">Customer Service Representative — Subway</span>
+        <span class="role-date">Nov 2022 – Apr 2024</span>
+      </div>
+      <ul class="cv-list">
+        <li>Welcomed customers, coordinated food and drink orders, and processed payments accurately and efficiently.</li>
+        <li>Maintained a positive, empathetic, and professional demeanor in all customer interactions.</li>
+        <li>Upheld optimal sanitation and safety standards in the work area at all times in compliance with health regulations.</li>
+        <li>Managed food order slips and executed cooking instructions as directed, including preparation of raw materials.</li>
+        <li>Monitored inventory levels and proactively communicated stock shortages to supervisors.</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="role-header">
+        <span class="role-title">Customer Service Representative — Tim Hortons</span>
+        <span class="role-date">Sept 2021 – Apr 2024</span>
+      </div>
+      <ul class="cv-list">
+        <li>Delivered prompt and courteous service by greeting customers and accurately processing food and beverage orders.</li>
+        <li>Consistently maintained workplace cleanliness and adhered to food safety standards.</li>
+        <li>Analyzed customer orders to ensure accuracy and efficiency throughout high-volume service periods.</li>
+        <li>Prepared raw ingredients and assisted in cooking duties as required.</li>
+        <li>Monitored inventory and reported supply needs to management in a timely manner.</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="role-header">
+        <span class="role-title">Customer Service Representative — Pizza Hut</span>
+        <span class="role-date">Dec 2021 – Nov 2022</span>
+      </div>
+      <ul class="cv-list">
+        <li>Greeted and assisted customers with food and drink orders while ensuring accurate payment processing.</li>
+        <li>Maintained high standards of professionalism, empathy, and enthusiasm in all customer-facing interactions.</li>
+        <li>Ensured sanitation and safety standards were consistently met throughout the work area.</li>
+        <li>Managed food order slips and followed verbal cooking instructions with precision.</li>
+        <li>Communicated supply shortages to supervisors and coordinated effectively with the team.</li>
+      </ul>
+    </div>
+
+    <h2>Education &amp; Qualifications</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" style="width: 48%;">Qualification / Course</th>
+          <th scope="col" style="width: 32%;">Institution / Board</th>
+          <th scope="col" style="width: 20%;">Year / Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bachelor of Business Administration</strong> (Pursuing)</td>
+          <td>Manipal University Jaipur, Rajasthan, India</td>
+          <td>Jan 2027 – Present</td>
+        </tr>
+        <tr>
+          <td><strong>Biotechnologist Diploma</strong><br><em>Major:</em> Biochemistry, Microbiology, Cell Biology<br><em>Minor:</em> Organic Chemistry</td>
+          <td>Loyalist College, Ontario, Canada</td>
+          <td>Sept 2021 – Apr 2023</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Technical Skills, Core Competencies &amp; Achievements</h2>
+    <table class="skills-table">
+      <tbody>
+        <tr>
+          <td class="skills-label">IT &amp; Domain Software</td>
+          <td>Microsoft Office Suite (Word, Excel, PowerPoint, Outlook), US Staffing Tools &amp; Multi-time-zone Coordination.</td>
+        </tr>
+        <tr>
+          <td class="skills-label">Core Strengths</td>
+          <td>Detail-oriented, enthusiastic team player with strong time management, organizational, negotiation, and conflict resolution skills.</td>
+        </tr>
+        <tr>
+          <td class="skills-label">Industry Expertise</td>
+          <td>IT Staffing &amp; Recruitment • Food &amp; Hospitality Services • Biotechnology.</td>
+        </tr>
+        <tr>
+          <td class="skills-label">Languages Known</td>
+          <td>English (Fluent), Hindi (Fluent), Gujarati (Fluent) — Trilingual Communicator.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Global Footprint &amp; Additional Details</h2>
+    <table class="info-table">
+      <tbody>
+        <tr>
+          <td class="info-label">International Footprint:</td>
+          <td class="info-val">Canada (Ontario) • India (Gujarat) • UAE</td>
+          <td class="info-label">Languages Spoken:</td>
+          <td class="info-val">English, Hindi, Gujarati (Read, Write, Speak)</td>
+        </tr>
+        <tr>
+          <td class="info-label">Industry Focus:</td>
+          <td class="info-val">IT Staffing, Hospitality, Biotechnology</td>
+          <td class="info-label">Availability:</td>
+          <td class="info-val">Open to Global Opportunities</td>
+        </tr>
+        <tr>
+          <td class="info-label">Primary Email:</td>
+          <td class="info-val" colspan="3">hp8289986@gmail.com</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="declaration-block">
+      <p><strong>Declaration:</strong> I hereby declare that all the information given above is true and correct to the best of my knowledge and belief.</p>
+      <div class="sig-row">
+        <span>Place: India / UAE</span>
+        <span>Honey Patel</span>
+      </div>
+    </div>
+  </div>
+  <footer class="page-footer">
+    <span>Honey Patel — Curriculum Vitae</span>
+    <span>Page 1 of 1</span>
+  </footer>
+</section>
+</div>
+</body>
+</html>
